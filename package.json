@@ -1,0 +1,19 @@
+{
+  "name": "math-adventure-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5181",
+    "build": "vite build --base=./",
+    "rooms": "npm run build && wrangler dev --ip 127.0.0.1 --port 8791",
+    "test": "node artifacts/combat-rules.mjs && node artifacts/doctor-engine.mjs && node artifacts/duel-engine.mjs && node artifacts/frost-rules.mjs && node artifacts/gambit-engine.mjs && node artifacts/maw-engine.mjs && node artifacts/titan-engine.mjs && node artifacts/trial-engine.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "vite": "8.3.0",
+    "wrangler": "4.135.0",
+    "@playwright/test": "1.63.0"
+  }
+}

@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10161b"><link rel="icon" href="data:,"><title>The Hollow Meridian</title><link rel="stylesheet" href="./style.css"></head><body>
+<main id="stage" aria-label="The Hollow Meridian 3D game"></main>
+<div id="fade"></div><div id="shade"></div><div id="hurt"></div>
+<section id="menu" aria-labelledby="title"><div class="panel"><div class="eyebrow"><i></i> NOCTURNE I &nbsp; / &nbsp; THE LOST DISTRICTS</div><h1 id="title">The Hollow<br><em>Meridian</em></h1><p id="story">The Hollow King has sealed the city. Ring the three bells in Cathedral Square to summon him, then defeat him to reopen the north gate.</p><button id="inspect" disabled><img id="chosenImage" alt=""><span><small>Selected hero</small><strong id="chosenHero">Loading…</strong></span><b>Change hero  ›</b></button><div class="gameModes"><button id="start" disabled>Entering the city…</button><button id="online" disabled>Online co-op</button><button id="duel" disabled>1v1 Duel</button><div id="hunts"><button id="bossFight" disabled>Co-op Boss Fight</button><button id="bossRush" disabled>Co-op Boss Rush</button></div></div><button id="how">Guide</button><button id="keys" data-keyboard>Keyboard</button><button id="restartSolo" hidden>Restart adventure</button><button id="fresh" hidden>New expedition</button><div class="keys" id="guide"><span><b data-binding="move">WASD</b> Move</span><span><b data-binding="ShiftLeft">SHIFT</b> Run</span><span><b>RMB DRAG</b> Look</span><span><b data-binding="KeyQ">Q</b> Aim</span><span><b data-binding="KeyC">C</b> North</span><span><b>HOLD CLICK</b> Aim &amp; release</span><span><b data-binding="Space">SPACE</b> <i id="attackKey">Attack</i></span><span><b data-binding="KeyE">E</b> Dodge</span><span><b data-binding="KeyR">R</b> <i id="abilityKey">Skill</i></span><span><b data-binding="KeyF">F</b> Interact</span><span><b data-binding="KeyJ">J</b> Jump</span><span><b data-binding="KeyM">M</b> Map</span><span><b>ESC</b> Pause</span></div></div></section>
+<section id="atelier" aria-labelledby="pickTitle" hidden>
+<div class="selection">
+<div class="eyebrow"><i></i> THE HOLLOW MERIDIAN</div>
+<h2 id="pickTitle">Choose your <em>hero</em></h2>
+<div class="roster" role="group" aria-label="Heroes"><button data-look="lucien" aria-pressed="false" aria-label="Lucien Blackwood"><img src="./portraits/lucien.jpg" alt=""><span>Lucien</span></button><button data-look="vale" aria-pressed="false" aria-label="Seraphina Vale"><img src="./portraits/vale.jpg" alt=""><span>Seraphina</span></button><button data-look="alistair" aria-pressed="false" aria-label="Alistair Hawthorne"><img src="./portraits/alistair.jpg" alt=""><span>Alistair</span></button><button data-look="evangeline" aria-pressed="false" aria-label="Evangeline Nocturne"><img src="./portraits/evangeline.jpg" alt=""><span>Evangeline</span></button><button data-look="edmund" aria-pressed="false" aria-label="Edmund Sterling"><img src="./portraits/edmund.jpg" alt=""><span>Edmund</span></button><button data-look="frost" aria-pressed="false" aria-label="The Frost Duchess"><img src="./portraits/frost.jpg" alt=""><span>Duchess</span></button><button data-look="doctor" aria-pressed="false" aria-label="The Plague Doctor"><img src="./portraits/doctor.jpg" alt=""><span>Doctor</span></button><button data-look="maw" aria-pressed="false" aria-label="The Iron Maw"><img src="./portraits/maw.jpg" alt=""><span>Iron Maw</span></button><button data-look="percival" aria-pressed="false" aria-label="Lord Percival Blackwood"><img src="./portraits/percival.jpg" alt=""><span>Percival</span></button><button data-look="magnus" aria-pressed="false" aria-label="Magnus Kingsley"><img src="./portraits/magnus.jpg" alt=""><span>Magnus</span></button></div>
+<div class="profile" aria-live="polite"><div><h3 id="name"></h3><b id="heroHP"></b></div><p id="role"></p></div>
+<div class="commit"><button id="back">Back</button><button id="confirmHero">Select hero  →</button></div>
+</div>
+<div class="previewTools"><span>Drag to rotate</span><button id="detail">Face detail</button><button id="stance" aria-pressed="false">Stance</button></div>
+</section><section id="hud" hidden>
+<div id="duelHUD" hidden>
+ <div class="duelist"><span id="duelSelf"></span><i><b id="myLife"></b></i><small id="selfHP"></small></div>
+ <div class="score"><small id="roundNo"></small><strong id="timer"></strong><span id="scoreline"></span></div>
+ <div class="duelist rival"><span id="duelRival"></span><i><b id="rivalLife"></b></i><small id="rivalHP"></small></div>
+</div>
+<div id="roundCall" hidden><small id="roundKicker"></small><strong id="roundTitle"></strong><span id="roundTip"></span></div>
+<div class="objective"><div class="eyebrow" id="district">Cathedral Square</div><strong id="mission">Wake the bell towers</strong><small id="count"></small><div id="partner" hidden></div></div><button id="atlasBtn" class="mapbox" aria-label="Open district map"><canvas id="map" width="132" height="132" aria-label="City map with your hero, wardens and bells"></canvas><span>MAP</span></button>
+<div class="vitals"><span id="playerName" class="eyebrow">HERO</span><div class="health"><i id="health"></i></div><small id="vital"></small><div id="rage" hidden><span id="rageText"></span><div><i id="rageFill"></i></div></div><div id="gravityMeter" hidden><span></span><i></i></div><div id="gambit" hidden><div><b>♟</b><b>♟</b><b>♝♝</b><b>♜</b><b>♛</b></div><i></i></div><div id="ammo" aria-label="Three recharging shots"><i></i><i></i><i></i></div><div class="charge"><span id="charge-label">Parasol ready</span><i><b id="charge-fill"></b></i></div></div><div id="proposal" hidden><span></span><button id="agree">Travel together</button><button id="decline">Cancel</button></div><div id="down" hidden>Waiting for revival</div><div id="caption" aria-live="polite"></div><div id="crown" hidden><span id="bossName"></span><div><i id="bossHP"></i></div></div><button id="use" hidden></button><div id="actions"><button id="jump">Jump</button><button id="dash" aria-label="Dodge">Dodge</button><button id="flight" aria-label="Soar">Soar</button></div><div id="target"></div><div class="tools"><button id="mute" aria-label="Toggle audio">Sound on</button><button id="help">Guide</button><button id="pause" aria-label="Pause game">Ⅱ</button></div>
+<div class="touch"><div id="stick"><i></i></div><button id="touchAim" aria-pressed="false">AIM</button><button id="touchshot" aria-label="Hold and drag to aim, release to fire"><span>FIRE</span></button></div></section>
+<dialog id="party" aria-labelledby="partyTitle">
+<div class="eyebrow" id="partyMode">ONLINE</div>
+<h2 id="partyTitle">Enter together</h2><p id="partyText" aria-live="polite"></p>
+<div id="trialTeam" hidden>
+ <label>Your hero<select id="trialHero"></select></label>
+ <div id="trialFriend"></div>
+</div>
+<div id="challenge" hidden>
+ <div id="trialTabs"><button data-trial="fight">Boss Fight</button><button data-trial="rush">Boss Rush</button></div>
+ <label id="huntLabel">Guardian<select id="hunt"></select></label>
+ <div id="trialHint"></div>
+ <label>Difficulty<select id="tier"></select></label>
+ <small id="rules"></small>
+</div>
+<div id="results" hidden></div>
+<div id="setup">
+<button id="host">Create private room</button>
+<button id="joinByCode" hidden>Join by code</button><form id="joinForm"><label for="guestHero">Preferred hero when joining</label><select id="guestHero"><option value="lucien">Lucien Blackwood</option><option value="vale">Seraphina Vale</option><option value="alistair">Alistair Hawthorne</option><option value="evangeline">Evangeline Nocturne</option><option value="edmund">Edmund Sterling</option><option value="magnus">Magnus Kingsley</option><option value="percival">Lord Percival Blackwood</option><option value="maw">The Iron Maw</option><option value="doctor">Plague Doctor</option><option value="frost">Frost Duchess</option></select><label for="code">Have a room code?</label>
+<div><input id="code" placeholder="8 characters" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button id="join">Join room</button></div></form>
+<small id="roomInfo">Separate from solo saves. The expedition ends when someone leaves. Rooms last up to two hours.</small>
+</div>
+<div id="invitation" hidden><div id="roomCode"></div><button id="copy">Copy invite link</button><input id="shareUrl" readonly hidden aria-label="Invite link"></div>
+<div id="pauseOptions" hidden><button data-keyboard>Keyboard</button><button id="restartParty">Restart adventure</button></div>
+<button id="changeTrial" hidden>Change heroes or boss</button><button id="cancelTrial" hidden>Cancel changes</button><button id="proceed" hidden></button><button id="leave">Back</button>
+</dialog>
+<dialog id="bindings" aria-labelledby="bindingTitle">
+<div class="eyebrow">Desktop &nbsp; / &nbsp; Controls</div><h2 id="bindingTitle">Keyboard</h2>
+<p id="keyStatus" aria-live="polite"></p><div id="keyRows"></div>
+<p>Esc always pauses. Unassigned arrows also move. Settings stay in this browser.</p>
+<footer><button id="resetKeys">Restore defaults</button><button id="cancelKeys">Cancel</button><button id="saveKeys">Save keys</button></footer></dialog>
+<dialog id="restartConfirm" aria-labelledby="restartTitle"><div class="eyebrow">Solo adventure</div><h2 id="restartTitle">Start over?</h2>
+<p>This replaces your solo checkpoint. You’ll lose all bells, seals, marks, relics and district progress. Your hero and settings stay the same.</p>
+<footer><button id="keepSave" autofocus>Keep playing</button><button id="eraseSave">Restart adventure</button></footer></dialog>
+<dialog id="journal">
+<div class="eyebrow">FIELD GUIDE &nbsp; / &nbsp; NOCTURNE I</div>
+<h2>Break the seal</h2><div id="mix">
+<label>Music <input id="music" type="range" min="0" max="100" step="1" value="62"></label>
+<label>Effects <input id="effects" type="range" min="0" max="100" step="1" value="82"></label>
+<label>Ambience <input id="ambience" type="range" min="0" max="100" step="1" value="59"></label>
+</div>
+<p>The king silenced the bells to trap the city in endless night. Bring their voices back and the wardens lose their hold.</p>
+<ol><li>Stay in <b>Cathedral Square</b>. Follow the three gold ring markers on the map. Walk close to each bell to ring it.</li>
+<li>After the third bell, find the <b>Hollow King</b> in the north. Step out of red circles before they flash.</li>
+<li>Defeat him, then walk through the glowing <b>north gate</b> to finish.</li></ol>
+<h3>Choose your hero</h3>
+<p><b>The Iron Maw</b> gains 25 rage per enemy hit and 15 when hurt. At 100%, press <b data-binding="KeyR">R</b> or tap Howl to transform and howl. Sprint on all fours and land three claw strikes for an area smash. Stay transformed until you use Revert. Fresh runs and Duel rounds start human.</p><p><b>The Plague Doctor</b> pumps a 4.4 m cone of purple gas. Poison lasts 1.5 seconds and refreshes on hit. Boost activates Overpressure for 5 seconds, extending reach to 6.2 m. Hold Pump to see the cone and release to spray. Each charge refills in 3.6 seconds.</p><p><b>The Frost Duchess</b> casts ice shards. Use Frost Nova to damage enemies within 6 m and slow them for 3 seconds. In Duel, Nova deals 21 damage within 4 m without slowing your rival. Recharges in 12 seconds.</p>
+<p><b>Lucien</b> fights up close. Time three slashes for a stronger finish. Recovery takes 0.65s, 0.7s and 1.1s. Eclipse hits nearby enemies in every direction.</p>
+<p><b>Seraphina</b> casts once per second. Each charge refills in 3.6s. Longer shots deal more damage. Soar lifts her above danger while her three charges refill.</p>
+<p><b>Alistair</b> lobs emerald orbs with 1.7s recovery. Hold and drag Throw to set the landing circle. With a mouse, point at the ground. <b data-binding="Space">Space</b> throws straight ahead. Cluster Bloom adds four smaller bursts every six seconds. Press <b data-binding="KeyR">R</b> or tap Barrage to empower the next throw. Dodge triggers Blast Step. His armour reduces damage by 15%.</p><p><b>Evangeline</b> is a fast, close-range vampire. Chain three dagger slashes. Dodge as a bat swarm. Press <b data-binding="KeyR">R</b> or tap Moon to activate Blood Moon for five seconds. Hits restore 35% of damage dealt. The skill recharges in 15 seconds.</p><p><b>Edmund Sterling</b> casts three rapid pulses. Hold and release for each shot. Use Boost to dodge with the turbine pack. Press <b data-binding="KeyR">R</b> or tap Echo to have the dragonfly duplicate your aimed shots for five seconds. Echo recharges in 14 seconds.</p><h3>Controls</h3><p>Wait for the countdown to finish before releasing another attack. You can aim during recovery. Early taps are ignored.</p>
+<p>Living enemies block your path. Sidestep, dodge through them or use Soar to escape.</p>
+<p class="kbTips">Move with <b data-binding="move">WASD</b>, sprint with <b data-binding="ShiftLeft">SHIFT</b> and look around by dragging the right mouse button. Hold left click to aim and release to attack. <b data-binding="Space">Space</b> attacks forward. Press <b data-binding="KeyE">E</b> to dodge, <b data-binding="KeyJ">J</b> to jump, <b data-binding="KeyR">R</b> for your hero skill, <b data-binding="KeyF">F</b> to interact and <b data-binding="KeyM">M</b> for the map. <b data-binding="KeyC">C</b> faces north. Hold <b data-binding="KeyQ">Q</b> to aim. <b data-binding="KeyH">H</b> opens this guide.</p>
+<p class="touchTips">Move with the left stick and swipe the city to look around. Drag Slash, Cast, Pump or Throw to aim, then release. Tap for a forward attack. Tap the prompts to interact and use Dodge, Jump or your hero skill.</p>
+<h3 id="duelGuide">1v1 Duel · Rosecourt</h3>
+<p>Choose a hero and create a private duel. Send the code or link to a friend. Both players can choose the same hero. Win two rounds to take the match. After 90 seconds, stay inside the closing ring. The next hit wins. A draw replays the round.</p>
+<p>The red diamond marks your rival. Use the four pillars for cover. Dodge or Soar to evade a hit. Both players pause when you open this guide. Press Pause to leave.</p>
+<p>The Plague Doctor has 110 HP and deals 19 damage per spray with no lingering poison in Duel. Edmund has 100 HP and deals 10–12 per pulse plus 5 per echo. Evangeline has 95 HP and the fastest sprint. Lucien has 135 HP, faster movement and a longer reach. Seraphina has 100 HP and deals 13–23 damage with distance. Alistair has 120 HP and deals 26 on a direct hit. His extra armour applies only in expeditions. Abilities and health reset each round.</p>
+<h3>Magnus · The Iron Titan</h3>
+<p>Tap to launch a rock (22 damage). Hold for 1.5 seconds and release to drop a meteor (48). Aim up to 13 m. Use Interact beside rubble, crates, barrels or benches to lift them. Carrying slows you. Aim and cast to throw for 35–60 damage.</p>
+<p>Event Horizon charges over 60 seconds in combat. Activate it within 8 m of a visible foe. Time stops for both players during the seven-second scene. The collapse deals 70 damage, or 55 in a duel.</p>
+<h3>Percival · The Grandmaster</h3>
+<p>Push two pawns up to 11 m each. Aim at the ground for twin bishops (12 m), then a sweeping rook (10 m). The gold bar shows your four seconds to continue. Taking damage preserves the sequence. After the rook, recover for 0.75 seconds.</p>
+<p>Use the special to arm Queen’s Judgment, then aim and release to drop the queen up to 14 m away. Her impact deals 45 damage and her eight rays deal 25 each. In duels, those values are 31 and 12. Each enemy takes one hit per cast. Tap the special again to cancel. The queen has an independent 18-second cooldown.</p>
+<h3 id="trialGuide">Co-op Boss Fight &amp; Boss Rush</h3>
+<p>Choose a hero, then host a single fight or the five-boss run. Invite a friend by link or code. Combat begins after the introduction. Move out of red circles and attack during recovery. Bosses intensify at 65% and 30% health.</p>
+<p>Move close to your fallen ally and tap Revive or press <b data-binding="KeyF">F</b>. Normal allows unlimited revivals. Nightmare gives the team three and Inferno one for the entire run. In Rush, survivors recover 20 HP between fights. Fallen allies still need reviving. If both fall, the run ends.</p>
+<p>Finish quickly and avoid falling for a higher team grade. From Pause or Results, either player can change heroes, boss or difficulty. Both must select Ready to start a fresh run. Cancel changes to keep the current run.</p>
+<h3>Online co-op</h3>
+<p>The host chooses first. Choose different heroes. If the guest picks the same hero, the game assigns another. Follow the blue dot on the map. Both of you can ring bells, collect shared treasure and fight the King. Walk up to a fallen ally and use Revive. If both fall, both can vote to retry.</p>
+<p>Agree to travel together at mint gates or on the map. Pause and Guide stop the action for both heroes. Either hero can cross the final gate for the team. Co-op leaves your solo checkpoint untouched.</p>
+<h3>District bosses</h3>
+<p>Defeat each guardian to release its seal. Follow the gold dot on the map. In Co-op, both players damage the same boss and either can collect the seal for the team.</p>
+<p><b>Bell Warden</b> raises both arms before a wide slam. Leave the red circle. <b>Jade Harrier</b> circles you and fires two bolts. At range, slip through the gap.</p>
+<p>Market · Dodge the Merchant’s swarms. Gardens · Step sideways as the Queen leaps. Undercrypt · Slip between the Collector’s soul bolts. Heights · Keep moving through the Chronomancer’s echoes. All four intensify at half health.</p>
+<h3>Optional treasure hunt</h3>
+<p>Take a mint gateway to explore other districts. Open the map to revisit them or spend marks on healing. Collect four seals to unlock the west cloister vault. In solo mode, your current district and discoveries save in this browser.</p>
+
+<button id="understood">Back</button>
+</dialog><dialog id="atlas"><div class="eyebrow">THE HOLLOW MERIDIAN</div><h2>Lost Districts</h2><p>Follow the mint gates to unlock travel. Bring four gold seals to the vault in the west cloister.</p><div id="routes"></div><div id="balance"></div><button id="heal">Heal 35 · 5 marks</button><button id="closeAtlas">Back</button></dialog>
+<script type="module"  src="./main.js"></script></body></html>

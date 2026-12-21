@@ -1,0 +1,13 @@
+{
+  "name": "math-adventure-3d",
+  "compatibility_date": "2026-09-25",
+  "workers_dev": true,
+  "preview_urls": false,
+  "main": "coop/worker.js",
+  "durable_objects": {"bindings":[{"name":"PARTIES","class_name":"Party"}]},
+  "migrations": [{"tag":"party-v1","new_sqlite_classes":["Party"]}],
+  "assets": {
+    "run_worker_first": ["/party/*"],
+    "directory": "./dist"
+  }
+}
